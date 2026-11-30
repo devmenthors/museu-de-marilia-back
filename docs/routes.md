@@ -75,10 +75,22 @@ Content-Type: application/json
 
 ### Fichas de Doação
 - `POST` `/api/fichas` -> Criação das fichas
-    Supõe que o doador já foi registrado usando `POST` `/api/doadores`
     Body:
     ```
-        "doador_id": {required, string}, // Enviado como CPF
+        // Opção 1: Doador já cadastrado (obrigatório caso o objeto "doador" não seja enviado)
+        "doador_id": {required_without:doador, nullable, string}, // CPF
+
+        // Opção 2: Cadastrar novo doador na mesma requisição (obrigatório caso "doador_id" não seja enviado)
+        "doador": {required_without:doador_id, array} {
+            "pessoa": {required_with:doador, array} {
+                "nome_pessoa": {required_with:doador, string},
+                "cpf": {required_with:doador, string},
+                "email": {required_with:doador, string, email}
+            },
+            "doador": {required_with:doador, array} {
+                "telefone": {required_with:doador, string}
+            }
+        },
         "nome_acervo": {required, string},
         "categoria_acervo": {required, (pintura, escultura, gravura, fotografia, artefato, arqueologico, minerais, astrologia)}, // Enum Categoria
         "estado_conservacao": {optional, (muito bom, bom, mediano, ruim, muito ruim)}, // Enum EstadoConservacao
@@ -92,11 +104,18 @@ Content-Type: application/json
         "descricao": {optional, nullable, string, max:50000}
     ```
     Responses:
-    - `200`:
+    - `201`:
         ```
         "success": true, // ou false quando falha
-        "criado": "Ficha atualizada com sucesso!"
+        "doadorRegistrado": {bool},
+        "message": "Ficha atualizada com sucesso!"
         ```
+    - `400`:
+        "success": false,
+        "doadorRegistrado": {bool},
+    - `400`:
+        "success": false,
+        "message": {erro},
     - `422`:
         ```
         "message": {string}, // Erro de validação
