@@ -180,9 +180,7 @@ Content-Type: application/json
     - `200`:
     ```
     "success": true // ou false caso tenha falhado,
-    "criado": {
-        // Objeto FichaDoacao atualizado
-    }
+    "id": {int}
     ```
     - `422`:
     ```
