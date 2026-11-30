@@ -86,7 +86,7 @@ class FichaDoacaoController extends Controller
             ], 400);
         }
     }
-    }
+    
     
     public function updateFichaDoacao(int $id, Request $request) {
         $dataValidado = $request->validate([
@@ -162,7 +162,7 @@ class FichaDoacaoController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => "ERRO: " . $e->getMessage()
-            ]);
+            ], 400);
         }
     }
 }

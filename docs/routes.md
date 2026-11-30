@@ -74,6 +74,35 @@ Content-Type: application/json
         ```
 
 ### Fichas de Doação
+- `GET` `/api/fichas`
+    Responses:
+    - `200`:
+    ```
+    "success": true,
+    "fichasRegistro": [
+        {
+            // Lista de objetos FichaDoacao
+        }
+    ]
+    ```
+
+- `GET` `/api/fichas/{id}`
+    Params:
+    ```
+    id {required, integer}: id da ficha de doação (ficha_doacao_id)
+    ```
+    Responses:
+    - `200`:
+    ```
+    "success": true,
+    "fichasRegistro": {...}
+    ```
+    - `500`:
+    ```
+    "success": false,
+    "message": {string},
+    ```
+
 - `POST` `/api/fichas` -> Criação das fichas
     Body:
     ```
@@ -125,3 +154,59 @@ Content-Type: application/json
             ]
         }
         ```
+
+- `PATCH` `/api/fichas/{id}`:
+    Params:
+    ```
+    id {required, integer}: id da ficha de doação (ficha_doacao_id)
+    ```
+    Body:
+    ```
+    "funcionario_id": {optional, integer},
+    "doador_id": {optional, integer},
+    "categoria_acervo": {optional, string}, // Enum Categoria
+    "estado_conservacao": {optional, string}, // Enum EstadoConservacao
+    "status_atual": {optional, string}, // Enum ItemStatus
+    "qnt_itens": {optional, integer},
+    "dt_incorporacao": {optional, date},
+    "dt_recebimento": {optional, date},
+    "confirmado_em": {optional, date},
+    "cor": {optional, string},
+    "largura": {optional, decimal:1,2},
+    "altura": {optional, decimal:1,2},
+    "descricao": {optional, string, max:50000}
+    ```
+    Responses:
+    - `200`:
+    ```
+    "success": true // ou false caso tenha falhado,
+    "criado": {
+        // Objeto FichaDoacao atualizado
+    }
+    ```
+    - `422`:
+    ```
+    "message": {string}, // Erro de validação
+    "errors": {
+        "campo": [
+            {string}
+        ]
+    }
+    ```
+
+- `DELETE` `/api/fichas/{id}`:
+    Params:
+    ```
+    id {required, integer}: id da ficha de doação (ficha_doacao_id)
+    ```
+    Responses:
+    - `200`:
+    ```
+    "success": true,
+    "ficha_deletada": {boolean|object} // objeto da ficha deletada com soft delete
+    ```
+    - `400`:
+    ```
+    "success": false,
+    "message": {string}
+    ```
