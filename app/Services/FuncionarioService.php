@@ -6,6 +6,7 @@ use App\Models\Funcionario;
 use App\Repositories\Doador\IDoadorRepo;
 use App\Repositories\Funcionario\IFuncionarioRepo;
 use App\Repositories\Pessoa\IPessoaRepo;
+use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 

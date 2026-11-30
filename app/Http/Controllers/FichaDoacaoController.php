@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Services\FichaDoacaoService;
 use Illuminate\Http\Request;
 use App\Services\DoadorService;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class FichaDoacaoController extends Controller
 {
@@ -86,13 +88,13 @@ class FichaDoacaoController extends Controller
             ], 400);
         }
     }
-    
-    
+
+
     public function updateFichaDoacao(int $id, Request $request) {
         $dataValidado = $request->validate([
             'funcionario_id' => 'integer',
             'doador_id' => 'integer',
-        
+
             'categoria_acervo' => 'string',
             'estado_conservacao' => 'string',
             'status_atual' => 'string',
@@ -102,7 +104,7 @@ class FichaDoacaoController extends Controller
             'dt_incorporacao' => 'date',
             'dt_recebimento' => 'date',
             'confirmado_em' => 'date',
-            
+
             'cor' => 'string',
             'largura' => 'decimal:1,2',
             'altura' => 'decimal:1,2',
@@ -110,12 +112,12 @@ class FichaDoacaoController extends Controller
             'descricao' => ['string', 'max:50000']
         ]);
 
-        $fichaAtualizada = $this->fichaDoacaoService->updateFichaDoacao($id, $dataValidado);
+        $fichaId = $this->fichaDoacaoService->updateFichaDoacao($id, $dataValidado);
 
-        if ($fichaAtualizada) {
+        if ($fichaId) {
             return response()->json([
                 'success' => true,
-                'criado' => $fichaAtualizada
+                'id' => $fichaId
             ]);
         } else {
             return response()->json([
@@ -124,7 +126,7 @@ class FichaDoacaoController extends Controller
         }
     }
 
-    public function findFichaDoacaoById(int $id) 
+    public function findFichaDoacaoById(int $id)
     {
         try {
             $fichaDoacao = $this->fichaDoacaoService->findFichaDoacaoById($id);

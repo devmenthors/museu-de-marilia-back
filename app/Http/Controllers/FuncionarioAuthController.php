@@ -37,7 +37,7 @@ class FuncionarioAuthController extends Controller
         } catch (Exception $exception) {
             return response()->json([
                 'success' => false,
-                'message' => "ERRO: " . $exception->getMessage()
+                'message' => "ERRO: " . $exception->getMessage(),
             ], 400);
         }
     }

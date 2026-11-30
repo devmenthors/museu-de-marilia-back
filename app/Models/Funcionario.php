@@ -3,13 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Laravel\Sanctum\HasApiTokens;
-
-class Funcionario extends Model
+use Illuminate\Foundation\Auth\User as Authenticatable;
+class Funcionario extends Authenticatable
 {
     use HasApiTokens, HasFactory, SoftDeletes;
 

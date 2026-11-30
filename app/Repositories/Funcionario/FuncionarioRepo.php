@@ -22,7 +22,11 @@ class FuncionarioRepo implements IFuncionarioRepo
 
     public function findFuncionarioByEmail(string $email): ?Funcionario
     {
-        return Funcionario::with('pessoa')->where('email', $email)->first();
+        return Funcionario::with('pessoa')
+            ->whereHas('pessoa', function ($query) use ($email) {
+                $query->where('email', $email);
+            })
+        ->first();
     }
 
     public function getAllFuncionarios()
