@@ -29,7 +29,7 @@ class DoadorController extends Controller
         $validatedData['doador']['funcionario_id'] = 1; //Auth::id()
 
         try {
-        $doador = $this->doadorService->createDoador($validatedData);
+            $doador = $this->doadorService->createDoador($validatedData);
             return response()->json([
                 'success' => true,
                 'doador_criado' => $doador
